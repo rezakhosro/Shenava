@@ -265,23 +265,26 @@ document.addEventListener("visibilitychange", () => {
 // ---------- engine ----------
 async function bin(name) { const r = await fetch(name); if (!r.ok) throw new Error(name); return r.arrayBuffer(); }
 // web: browser engine only. The model (35 MB) is read from this browser's own cache; on the first visit it comes from
-// the author's Hugging Face repo (pinned commit), and only if that fails from our copy. Size is checked before use.
+// the GitHub mirror (works where Hugging Face is blocked), then the author's Hugging Face repo (pinned commit), and
+// only if both fail from our copy. Size is checked before use.
 const MODEL = { key: "model-shenava-rizeh-v1.5", size: 34619127, urls: [
+  "https://raw.githubusercontent.com/rezakhosro/Shenava/main/shenava-rizeh-v1.5.tzf",
   "https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.5/resolve/1ffa079afe0f093ce9074f1a5cebf8b7101d9813/shenava-rizeh-v1.5.tzf",
   "shenava-rizeh-v1.5.tzf"] };
+const srcName = u => u.includes("raw.githubusercontent.com") ? "gh" : u.startsWith("http") ? "hf" : "own";
 function loadUI(p) {
   $("load").style.display = p == null ? "none" : "block";
   if (p == null) { $("micLabel").textContent = "در حال آماده‌سازی…"; return; }
   $("load").firstElementChild.style.width = p + "%"; $("micLabel").textContent = `بارگذاری نخستین بار… ${fa(p)}٪`;
 }
 async function pull(url) {
-  const ac = new AbortController(); let stall = setTimeout(() => ac.abort(), 15000); // no byte for 15 s = try the next source
+  const ac = new AbortController(); let stall = setTimeout(() => ac.abort(), 25000); // no byte for 25 s = try the next source
   try {
     const r = await fetch(url, { signal: ac.signal, cache: "no-store" }); if (!r.ok) throw new Error(url + " " + r.status);
     const rd = r.body.getReader(), out = new Uint8Array(MODEL.size); let got = 0, shown = -1;
     for (;;) {
       const { value, done } = await rd.read(); if (done) break;
-      clearTimeout(stall); stall = setTimeout(() => ac.abort(), 15000);
+      clearTimeout(stall); stall = setTimeout(() => ac.abort(), 25000);
       if (got + value.length > out.length) throw new Error("size");
       out.set(value, got); got += value.length;
       const p = Math.floor(got / MODEL.size * 100); if (p !== shown) { shown = p; loadUI(Math.min(p, 99)); }
@@ -294,11 +297,13 @@ async function getModel() {
   let c = null; try { c = await caches.open("shenava-model"); const hit = await c.match(MODEL.key); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === MODEL.size) { modelSrc = "cache"; return b; } } } catch {}
   loadUI(0);
   for (const u of MODEL.urls) {
-    try {
-      const b = await pull(u); loadUI(null); modelSrc = u.startsWith("http") ? "hf" : "own";
-      if (c) c.put(MODEL.key, new Response(b.slice(0))).catch(() => {});
-      return b;
-    } catch (e) { console.warn("model source failed:", u, e); track("err", { m: "sh-src-" + (u.startsWith("http") ? "hf" : "own") }); }
+    for (let t = 0; t < 2; t++) { // one retry: mid-stream resets are common on some networks and often transient
+      try {
+        const b = await pull(u); loadUI(null); modelSrc = srcName(u);
+        if (c) c.put(MODEL.key, new Response(b.slice(0))).catch(() => {});
+        return b;
+      } catch (e) { console.warn("model source failed:", u, e); track("err", { m: "sh-src-" + srcName(u) }); }
+    }
   }
   throw new Error("model");
 }
