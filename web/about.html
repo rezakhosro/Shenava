@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دربارهٔ شنوا | فاراژه</title>
+<meta name="description" content="دربارهٔ شنوا، ابزار تبدیل گفتار فارسی به متن در فاراژه: حریم خصوصی، سازندگان و مجوز.">
+<link rel="canonical" href="https://farazheh.com/shenava/about.html">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="/shenava/apple-touch-icon.png">
+<link rel="manifest" href="/shenava/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="شنوا">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('darkMode')==='false'?'light':'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
+<style>
+  @font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Regular.woff2) format("woff2"); font-weight: 400; }
+  @font-face { font-family: Vazirmatn; src: url(fonts/Vazirmatn-Bold.woff2) format("woff2"); font-weight: 700; }
+  :root { --bg:#f3f5f7; --card:#fff; --ink:#18202b; --mute:#6b7682; --line:#e2e6ea; --acc:#0f8b8d; }
+  :root[data-theme="dark"] { --bg:#111418; --card:#1a1f25; --ink:#e8ebee; --mute:#94a0ab; --line:#2a3139; color-scheme:dark; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:Vazirmatn, Tahoma, sans-serif; line-height:2; }
+  main { max-width:720px; margin:0 auto; padding:28px 18px 40px; }
+  a { color:var(--acc); }
+  h1 { font-size:1.4rem; margin:0 0 6px; } h2 { font-size:1.08rem; margin:26px 0 4px; }
+  .back { font-size:.9rem; text-decoration:none; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:6px 20px 16px; margin-top:14px; }
+  ul { padding-inline-start:20px; margin:4px 0; }
+  .ltr { direction:ltr; unicode-bidi:isolate; }
+  footer { text-align:center; color:var(--mute); font-size:.85rem; margin-top:28px; }
+  footer b { color:var(--ink); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← بازگشت به شنوا</a>
+  <div class="card">
+    <h1>دربارهٔ شنوا</h1>
+    <p>شنوا گفتار فارسی را همزمان به متن تبدیل می‌کند؛ با میکروفون، یا با یک فایل صوتی و ویدیویی.</p>
+
+    <h2>صدای شما کجا می‌رود؟</h2>
+    <p>هیچ‌جا. تبدیل گفتار در همین مرورگر و روی دستگاه خود شما انجام می‌شود. صدا و متن به هیچ سروری فرستاده نمی‌شوند و چیزی از آن‌ها نگه داشته نمی‌شود. بار نخست، مدل گفتار (حدود ۳۷ مگابایت) یک بار بارگذاری می‌شود و پس از آن از حافظهٔ مرورگر خوانده می‌شود.</p>
+
+    <h2>چند نکته برای نتیجهٔ بهتر</h2>
+    <ul>
+      <li>در جای آرام و نزدیک به میکروفون، شمرده و طبیعی بگویید.</li>
+      <li>شنوا هنوز ممکن است برخی واژه‌ها، به‌ویژه نام‌ها و عددها، را نادرست بنویسد؛ متن را پیش از استفاده بازبینی کنید.</li>
+      <li>روی دستگاه‌های قدیمی‌تر، تبدیل فایل‌های بلند کمی زمان می‌برد.</li>
+    </ul>
+
+    <h2>سازندگان</h2>
+    <ul>
+      <li>طراحی و توسعه: <b>خسرو رضا</b></li>
+      <li>مدل گفتار «شنوا-ریزه ۱٫۵»: <b>رضا سیار</b> (<a class="ltr" href="https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.5" rel="noopener" target="_blank">Shenava-Rizeh-v1.5</a>)</li>
+    </ul>
+
+    <h2 id="licence">مجوز و منبع</h2>
+    <ul>
+      <li>مدل گفتار و موتور اجرای آن (<a class="ltr" href="https://github.com/dkaraush/tinyasr" rel="noopener" target="_blank">tinyasr</a>) با مجوز <a class="ltr" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener" target="_blank">GPL-3.0</a> منتشر شده‌اند.</li>
+      <li>کد این صفحه (<a class="ltr" href="index.html">index.html</a> و <a class="ltr" href="worker.js">worker.js</a>) نیز با همان مجوز GPL-3.0 است و همان‌گونه که می‌بینید، بی‌کم‌وکاست و خوانا در دسترس است.</li>
+      <li>تشخیص بخش‌های دارای گفتار: <span class="ltr">Silero VAD</span> (مجوز MIT). قلم: وزیرمتن (مجوز OFL).</li>
+    </ul>
+  </div>
+  <footer>
+    <p>بخشی از <a href="https://farazheh.com">فاراژه</a></p>
+    <p>نظر و پیشنهاد: <a href="mailto:farazheh.official@gmail.com" class="ltr">farazheh.official@gmail.com</a></p>
+  </footer>
+</main>
+</body>
+</html>
