@@ -437,7 +437,7 @@ $("saveVoice").onclick = () => {
 $("clear").onclick = () => { $("fin").textContent = ""; $("part").textContent = ""; refresh(); status(""); };
 
 $("share").onclick = async () => {
-  const d = { title: "شنوا: گفتار فارسی به متن", text: "گفتار فارسی را همزمان به متن تبدیل می‌کند؛ صدا از دستگاه بیرون نمی‌رود.", url: "https://farazheh.com/shenava/" };
+  const d = { title: "شنوا — گفتار فارسی به متن", text: "گفتار فارسی را به متن تبدیل کنید؛ صدا از دستگاه بیرون نمی‌رود.", url: "https://farazheh.com/shenava/" };
   act("sh-share"); try { if (navigator.share) return await navigator.share(d); await navigator.clipboard.writeText(d.url); status("پیوند شنوا کپی شد."); } catch {}
 };
 // install as an app (Chrome/Edge/Android prompt; iPhone/iPad = Share > Add to Home Screen); works offline after the first load
