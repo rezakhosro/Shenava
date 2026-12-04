@@ -294,7 +294,7 @@ async function pull(url) {
   } finally { clearTimeout(stall); }
 }
 async function getModel() {
-  let c = null; try { c = await caches.open("shenava-model"); const hit = await c.match(MODEL.key); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === MODEL.size) { modelSrc = "cache"; return b; } } } catch {}
+  let c = null; try { c = await caches.open("shenava-model"); for (const r of await c.keys()) if (!r.url.endsWith(MODEL.key)) await c.delete(r); const hit = await c.match(MODEL.key); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === MODEL.size) { modelSrc = "cache"; return b; } } } catch {}
   loadUI(0);
   for (const u of MODEL.urls) {
     for (let t = 0; t < 2; t++) { // one retry: mid-stream resets are common on some networks and often transient
