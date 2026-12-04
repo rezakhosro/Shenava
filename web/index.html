@@ -267,10 +267,10 @@ async function bin(name) { const r = await fetch(name); if (!r.ok) throw new Err
 // web: browser engine only. The model (35 MB) is read from this browser's own cache; on the first visit it comes from
 // the GitHub mirror (works where Hugging Face is blocked), then the author's Hugging Face repo (pinned commit), and
 // only if both fail from our copy. Size is checked before use.
-const MODEL = { key: "model-shenava-rizeh-v1.5", size: 34619127, urls: [
-  "https://raw.githubusercontent.com/rezakhosro/Shenava/main/shenava-rizeh-v1.5.tzf",
-  "https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.5/resolve/1ffa079afe0f093ce9074f1a5cebf8b7101d9813/shenava-rizeh-v1.5.tzf",
-  "shenava-rizeh-v1.5.tzf"] };
+const MODEL = { key: "model-shenava-rizeh-v1.6", size: 34619127, urls: [
+  "https://raw.githubusercontent.com/rezakhosro/Shenava/main/shenava-rizeh-v1.6.tzf",
+  "https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.6/resolve/c977a3e83619825a4043643e48f4ce67b40cafc2/shenava-rizeh-v1.6.tzf",
+  "shenava-rizeh-v1.6.tzf"] };
 const srcName = u => u.includes("raw.githubusercontent.com") ? "gh" : u.startsWith("http") ? "hf" : "own";
 function loadUI(p) {
   $("load").style.display = p == null ? "none" : "block";

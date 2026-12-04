@@ -1,6 +1,6 @@
 // Shenava offline shell (scope /shenava/). Pages: network first, cache as fallback. Static files: cache first.
 // The model is cached by the page itself (cache "shenava-model"), never here.
-const V = "shenava-shell-0.2";
+const V = "shenava-shell-0.3";
 const SHELL = ["./", "about.html", "worker.js", "tinyasr.wasm", "silero_vad.onnx", "fonts/Vazirmatn-Regular.woff2",
   "fonts/Vazirmatn-Bold.woff2", "icon.svg", "icon-32.png", "fz-logo.svg", "fz-logotype.svg", "manifest.webmanifest"];
 self.addEventListener("install", e => e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
