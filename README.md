@@ -28,4 +28,4 @@ This repository hosts:
 
 ## License
 
-GPL-3.0 — see [LICENSE](LICENSE). All redistributed components remain under their original licenses as noted above.
+GPL-3.0 — see [LICENSE](LICENSE), with the additional terms in [ADDITIONAL-TERMS.md](ADDITIONAL-TERMS.md) (the Farazheh credit must stay visible; names and logos are not licensed, see [TRADEMARKS.md](TRADEMARKS.md)). All redistributed components remain under their original licenses as noted above.
