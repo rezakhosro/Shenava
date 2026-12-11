@@ -286,9 +286,10 @@ document.addEventListener("visibilitychange", () => {
 async function bin(name) { const r = await fetch(name); if (!r.ok) throw new Error(name); return r.arrayBuffer(); }
 // web: browser engine only. The model (35 MB) is read from this browser's own cache; on the first visit it comes from
 // the GitHub mirror (works where Hugging Face is blocked), then the author's Hugging Face repo (pinned commit), and
-// only if both fail from our copy. Size is checked before use.
-const MODEL = { key: "model-shenava-rizeh-v1.6", size: 34619127, urls: [
-  "https://raw.githubusercontent.com/rezakhosro/Shenava/main/shenava-rizeh-v1.6.tzf",
+// only if both fail from our copy. Size and SHA-256 are checked before use; a wrong file is never run.
+const MODEL = { key: "model-shenava-rizeh-v1.6", size: 34619127,
+  sha: "df181fd7664592c013d0b8346f41331be16c50ddc7ddea8c38bbc3abe9965fc1", urls: [
+  "https://raw.githubusercontent.com/rezakhosro/Shenava/2aabe710d8cd2ef139483303f11a8864ba3d1fb8/shenava-rizeh-v1.6.tzf",
   "https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.6/resolve/c977a3e83619825a4043643e48f4ce67b40cafc2/shenava-rizeh-v1.6.tzf",
   "shenava-rizeh-v1.6.tzf"] };
 const srcName = u => u.includes("raw.githubusercontent.com") ? "gh" : u.startsWith("http") ? "hf" : "own";
@@ -310,6 +311,10 @@ async function pull(url) {
       const p = Math.floor(got / MODEL.size * 100); if (p !== shown) { shown = p; loadUI(Math.min(p, 99)); }
     }
     if (got !== MODEL.size) throw new Error("short " + got);
+    if (crypto.subtle) { // https (always on the live site): reject any file that is not exactly the published model
+      const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", out))].map(x => x.toString(16).padStart(2, "0")).join("");
+      if (h !== MODEL.sha) throw new Error("sha " + h.slice(0, 12));
+    }
     return out.buffer;
   } finally { clearTimeout(stall); }
 }
