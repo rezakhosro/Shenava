@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>شنوا: گفتار فارسی به متن | فاراژه</title>
 <meta name="description" content="شنوا گفتار فارسی را همزمان به متن تبدیل می‌کند؛ با میکروفون یا فایل صوتی و ویدیویی. صدای شما از دستگاه‌تان بیرون نمی‌رود.">
 <link rel="canonical" href="https://farazheh.com/shenava/">
@@ -12,24 +12,24 @@
 <meta property="og:image" content="https://farazheh.com/shenava/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#101418">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a1428">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="icon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="شنوا">
 <link rel="preload" href="fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=0.3.0">
+<link rel="stylesheet" href="app.css?v=0.3.6">
 <script>(function(){try{var t=localStorage.getItem('darkMode')==='false'?'light':'dark';document.documentElement.dataset.theme=t;
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#101418':'#f3f5f7';
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0a1428':'#f8fafc';
 var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.documentElement.style.setProperty('--fs',f+'px');
 }catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 </head>
 <body>
-<div id="fz-family" data-here="shenava" style="height:40px"></div><script src="/fz-family/family.js" defer></script>
+<div id="fz-family" data-here="shenava" data-theme-btn="#themeBtn" style="height:40px"></div><script src="/fz-family/family.js?v=20261225a" defer></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol>
@@ -52,22 +52,23 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
   <symbol id="i-hand" viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11M12 10V4.5a1.5 1.5 0 0 1 3 0V11M15 10.5V6.5a1.5 1.5 0 0 1 3 0V14a7 7 0 0 1-7 7h-.6a6 6 0 0 1-4.6-2.2L3.5 16a1.6 1.6 0 0 1 2.4-2.1L9 16.5"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-4 4 4"/><path d="M7 11H6a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-1"/></symbol>
 </defs></svg>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./" aria-label="شنوا، صفحهٔ اصلی">
-      <img src="icon.svg" alt="" width="42" height="42">
+      <img src="icon.svg?v=2" alt="" width="42" height="42">
       <div class="bt">
         <h1>شنوا</h1>
         <small>گفتار فارسی به متن</small>
       </div>
     </a>
-    <span class="priv"><svg class="i"><use href="#i-lock"/></svg>کاملاً روی دستگاه شما</span>
     <div class="top-actions">
       <button class="btn sm install-top" id="installBtn" type="button" hidden aria-label="نصب شنوا روی دستگاه"><svg class="i"><use href="#i-install"/></svg>نصب</button>
       <button class="ibtn" id="themeBtn" type="button" title="روشن / تیره" aria-label="تغییر پوسته"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
-      <a class="ibtn" id="aboutBtn" href="about.html" title="دربارهٔ شنوا" aria-label="دربارهٔ شنوا"><svg class="i"><use href="#i-info"/></svg></a>
     </div>
   </div>
 </header>
@@ -75,14 +76,15 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
 <main class="wrap app-main">
   <section class="dock" id="stage" aria-label="گفتن یا انتخاب فایل">
     <div class="dock-main">
-      <div class="mic-wrap"><button id="mic" type="button" disabled aria-label="شروع گفتن"><svg class="i"><use href="#i-mic"/></svg><span class="stop"></span></button></div>
+      <div class="mic-wrap"><button id="mic" type="button" aria-label="شروع گفتن"><svg class="i"><use href="#i-mic"/></svg><span class="stop"></span></button></div>
       <div class="dock-txt">
-        <h2 id="micLabel">در حال آماده‌سازی…</h2>
-        <p class="sub" id="micSub">چند لحظه صبر کنید</p>
+        <h2 id="micLabel">بزنید و بگویید</h2>
+        <p class="sub" id="micSub">یا یک فایل صوتی بدهید</p>
       </div>
       <div class="dock-act">
         <span class="kbd-chip" aria-hidden="true">یا <kbd>Space</kbd></span>
-        <button class="btn file-btn" id="pick" type="button" disabled title="فایل صوتی یا ویدیویی را رها کنید یا انتخاب کنید" aria-label="انتخاب فایل صوتی یا ویدیویی"><svg class="i"><use href="#i-file"/></svg><span><span class="lbl-long">انتخاب </span>فایل</span></button>
+        <button class="btn file-btn side" id="pick" type="button" title="فایل صوتی یا ویدیویی را رها کنید یا انتخاب کنید" aria-label="انتخاب فایل صوتی یا ویدیویی"><svg class="i"><use href="#i-file"/></svg><span class="sl"><span class="lbl-long">انتخاب </span>فایل</span></button>
+        <button class="btn file-btn side" id="pause" type="button" hidden aria-label="مکث ضبط"><svg class="i"><use href="#i-pause"/></svg><span class="sl">مکث</span></button>
         <input type="file" id="file" accept="audio/*,video/*,.mp3,.m4a,.wav,.ogg,.opus,.webm,.mp4,.aac,.flac">
       </div>
     </div>
@@ -97,14 +99,16 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
       <div class="ttl">متن <span class="meta num" id="meta"></span></div>
       <div class="tools">
         <button class="tool" id="copy" type="button" disabled title="کپی متن" aria-label="کپی متن"><svg class="i"><use href="#i-copy"/></svg><span class="tl">کپی</span></button>
+        <button class="tool touch-only" id="shareTxt" type="button" disabled hidden aria-label="فرستادن متن به برنامه‌ای دیگر"><svg class="i"><use href="#i-send"/></svg><span class="tl">فرستادن</span></button>
+        <button class="tool touch-only" id="edit" type="button" disabled aria-pressed="false"><svg class="i"><use href="#i-edit"/></svg><span class="tl">ویرایش</span></button>
         <div class="menu-wrap">
           <button class="tool" id="expBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="expMenu" title="ذخیرهٔ متن یا صدا" aria-label="ذخیره" disabled>
             <svg class="i"><use href="#i-download"/></svg><span class="tl">ذخیره</span><svg class="i chev"><use href="#i-chevD"/></svg>
           </button>
           <div class="menu" id="expMenu" role="menu" aria-label="ذخیره" hidden>
-            <button type="button" role="menuitem" data-x="txt"><svg class="i"><use href="#i-doc"/></svg><span><b>متن</b><small>فایل ‎.txt برای هر ویرایشگری</small></span></button>
+            <button type="button" role="menuitem" data-x="txt"><svg class="i"><use href="#i-doc"/></svg><span><b>متن</b><small>فایل <bdi dir="ltr">.txt</bdi> برای هر ویرایشگری</small></span></button>
             <div class="menu-sep"></div>
-            <button type="button" role="menuitem" data-x="wav"><svg class="i"><use href="#i-wave"/></svg><span><b>صدای ضبط‌شده</b><small>آخرین گفتهٔ شما، فایل ‎.wav</small></span></button>
+            <button type="button" role="menuitem" data-x="wav"><svg class="i"><use href="#i-wave"/></svg><span><b>صدای ضبط‌شده</b><small>آخرین گفتهٔ شما، فایل <bdi dir="ltr">.wav</bdi></small></span></button>
           </div>
         </div>
         <div class="pop-wrap" id="fsWrap">
@@ -123,20 +127,14 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
             </div>
           </div>
         </div>
-        <button class="tool danger" id="clear" type="button" disabled title="پاک کردن همهٔ متن" aria-label="پاک کردن همهٔ متن"><svg class="i"><use href="#i-trash"/></svg><span class="tl">پاک کردن</span></button>
+        <button class="tool danger" id="clear" type="button" disabled title="پاک کردن همهٔ متن" aria-label="پاک کردن همهٔ متن"><svg class="i"><use href="#i-trash"/></svg><span class="tl">پاک<span class="lbl-long"> کردن</span></span></button>
       </div>
     </div>
     <div id="out" aria-live="polite">
       <div class="empty" id="empty">
         <div class="eic"><svg class="i"><use href="#i-text"/></svg></div>
         <b>هرچه بگویید، اینجا نوشته می‌شود</b>
-        <p>دکمهٔ میکروفون را بزنید و فارسی بگویید، یا یک فایل صوتی یا ویدیویی بدهید. متن را همین‌جا ویرایش کنید و روی هر واژه بزنید تا صدایش را بشنوید.</p>
-        <div class="chips">
-          <span class="chip"><svg class="i"><use href="#i-bolt"/></svg>همزمان با گفتن</span>
-          <span class="chip"><svg class="i"><use href="#i-lock"/></svg>روی دستگاه شما</span>
-          <span class="chip"><svg class="i"><use href="#i-edit"/></svg>ویرایش و ذخیره</span>
-          <span class="chip"><svg class="i"><use href="#i-hand"/></svg>پخش از هر واژه</span>
-        </div>
+        <p>روی هر واژه بزنید تا صدایش را بشنوید. متن را ویرایش کنید و هر جا خواستید بفرستید.</p>
       </div>
     </div>
     <div class="doc-bottom">
@@ -154,6 +152,11 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
       <div class="doc-foot" id="docFoot"><svg class="i"><use href="#i-lock"/></svg><span id="footTxt">صدا جایی فرستاده نمی‌شود؛ متن در همین مرورگر می‌ماند.</span></div>
     </div>
   </section>
+  <div class="menu blk-menu" id="blkMenu" role="menu" aria-label="کارهای این بخش" hidden>
+    <button type="button" role="menuitem" data-b="copy"><svg class="i"><use href="#i-copy"/></svg><b>کپی این بخش</b></button>
+    <button type="button" role="menuitem" data-b="wav"><svg class="i"><use href="#i-wave"/></svg><b>ذخیرهٔ صدای این بخش</b></button>
+    <button type="button" role="menuitem" data-b="del" class="del"><svg class="i"><use href="#i-trash"/></svg><b>پاک کردن این بخش</b></button>
+  </div>
   <audio id="audio" preload="metadata" hidden></audio>
 </main>
 
@@ -169,11 +172,11 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
     </div>
     <a class="fz-brand" href="https://farazheh.com" aria-label="فاراژه، صفحهٔ اصلی">
       <span>بخشی از</span>
-      <img src="fz-logo.svg" alt="" width="26" height="26">
-      <img class="fz-type" src="fz-logotype.svg" alt="فاراژه" width="66" height="26">
+      <img src="fz-logo.svg?v=2" alt="" width="26" height="26">
+      <img class="fz-type" src="fz-logotype.svg?v=2" alt="فاراژه" width="66" height="26">
     </a>
     <p class="credit">طراحی و توسعه: <b>خسرو رضا</b> · مدل گفتار: <b>رضا سیار</b></p>
-    <p id="ver">شنوا <span dir="ltr">۰٫۳</span></p>
+    <p id="ver">شنوا <span dir="ltr">۰٫۳٫۶</span></p>
     <p class="foot-mail">نظر و پیشنهاد: <a href="mailto:farazheh.official@gmail.com" dir="ltr">farazheh.official@gmail.com</a></p>
   </div>
 </footer>
@@ -188,7 +191,7 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
     </div>
   </div>
   <div class="nact">
-    <button type="button" class="btn sm" id="nd-yes">نصب</button>
+    <button type="button" class="btn sm primary" id="nd-yes">نصب</button>
     <button type="button" class="btn sm ghost" id="nd-later">بعداً</button>
   </div>
 </aside>
@@ -203,12 +206,12 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
     </div>
   </div>
   <div class="nact">
-    <a class="btn sm" id="xc-go" href="/"></a>
+    <a class="btn sm primary" id="xc-go" href="/"></a>
     <button type="button" class="btn sm ghost" id="xc-later">بعداً</button>
   </div>
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=0.3.0"></script>
+<script src="app.js?v=0.3.6"></script>
 </body>
 </html>

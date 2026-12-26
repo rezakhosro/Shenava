@@ -17,7 +17,7 @@ This repository hosts:
 
 ## Web app
 
-`web/` is the source of the page served at farazheh.com/shenava — `index.html`, `worker.js`, service worker, PWA manifest, icons and assets, exactly as deployed (the model file itself is kept in the repository root instead of `web/`).
+`web/` is the source of the page served at farazheh.com/shenava — `index.html`, `about.html`, `app.js`, `app.css`, `worker.js`, service worker, PWA manifest, icons and assets, exactly as deployed (the model file itself is kept in the repository root instead of `web/`).
 
 ## Credits
 

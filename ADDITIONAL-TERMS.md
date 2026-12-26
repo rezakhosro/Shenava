@@ -1,7 +1,7 @@
 # Additional terms (GPL-3.0, section 7)
 
 These terms apply to the web application code written by Farazheh (Khosro Reza): `web/index.html`, `web/about.html`,
-`web/worker.js`, `web/sw.js`, `web/manifest.webmanifest` and the Farazheh/Shenava icons and logos.
+`web/app.js`, `web/app.css`, `web/worker.js`, `web/sw.js`, `web/manifest.webmanifest` and the Farazheh/Shenava icons and logos.
 
 1. **Attribution (section 7(b)).** Any conveyed copy or modified version must keep, visibly in its user interface
    (for example its about page or footer), this author attribution:

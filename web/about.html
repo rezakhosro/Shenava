@@ -6,18 +6,25 @@
 <title>دربارهٔ شنوا | فاراژه</title>
 <meta name="description" content="دربارهٔ شنوا، ابزار تبدیل گفتار فارسی به متن در فاراژه: حریم خصوصی، سازندگان و مجوز.">
 <link rel="canonical" href="https://farazheh.com/shenava/about.html">
-<meta name="theme-color" content="#101418">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="icon" href="icon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0a1428">
+<link rel="icon" href="icon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="icon-32.png?v=2" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="شنوا">
-<link rel="stylesheet" href="app.css?v=0.3.0">
+<link rel="stylesheet" href="app.css?v=0.3.6">
 <script>(function(){try{var t=localStorage.getItem('darkMode')==='false'?'light':'dark';document.documentElement.dataset.theme=t;
-var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#101418':'#f3f5f7';}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
+var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0a1428':'#f8fafc';}catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 <style>
+  /* app.css locks the tool to the screen (only its text box scrolls); this page is a normal one that scrolls */
+  @media screen {
+    html, body { height: auto; }
+    body { min-height: 100vh; min-height: 100dvh; overflow: visible; }
+    main { flex: 1 0 auto; }
+    header.top, footer.site { display: block; }
+  }
   .about { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 24px; box-shadow: var(--shadow); padding: 26px 28px 24px; line-height: 2.05; color: var(--text); }
   .about h2 { margin: 0 0 4px; font-size: 1.3rem; font-weight: 800; color: var(--ink); }
   .about h3 { margin: 24px 0 2px; font-size: 1rem; font-weight: 800; color: var(--ink); }
@@ -31,12 +38,12 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dar
 </style>
 </head>
 <body>
-<div id="fz-family" data-here="shenava" style="height:40px"></div><script src="/fz-family/family.js" defer></script>
+<div id="fz-family" data-here="shenava" data-theme-btn="#themeBtn" style="height:40px"></div><script src="/fz-family/family.js?v=20261225a" defer></script>
 
 <header class="top">
   <div class="wrap top-in">
     <a class="brand" href="./" aria-label="شنوا، صفحهٔ اصلی">
-      <img src="icon.svg" alt="" width="42" height="42">
+      <img src="icon.svg?v=2" alt="" width="42" height="42">
       <div class="bt"><h1>شنوا</h1><small>گفتار فارسی به متن</small></div>
     </a>
   </div>
@@ -45,7 +52,15 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dar
   <a class="back" href="./">→ بازگشت به شنوا</a>
   <article class="about">
     <h2>دربارهٔ شنوا</h2>
-    <p class="lead">شنوا گفتار فارسی را همزمان به متن تبدیل می‌کند؛ با میکروفون، یا با یک فایل صوتی و ویدیویی. متن را می‌توانید همان‌جا ویرایش کنید، روی هر واژه بزنید تا صدای همان‌جا را بشنوید، و آن را کپی یا ذخیره کنید.</p>
+    <p class="lead">شنوا گفتار فارسی را همزمان به متن تبدیل می‌کند؛ با میکروفون، یا با یک فایل صوتی و ویدیویی. متن را می‌توانید همان‌جا ویرایش کنید، روی هر واژه بزنید تا صدای همان‌جا را بشنوید، و آن را کپی کنید، ذخیره کنید یا به برنامه‌ای دیگر بفرستید.</p>
+
+    <h3 id="new">تازه‌های ۰٫۳٫۶</h3>
+    <ul>
+      <li>لازم نیست منتظر بارگذاری بمانید: از همان لحظهٔ نخست بگویید؛ همه‌چیز ضبط و به‌محض آماده شدن نوشته می‌شود.</li>
+      <li>میان گفتن <b>مکث</b> کنید و ادامه دهید؛ تبدیل فایل بلند را هم هر وقت خواستید متوقف کنید.</li>
+      <li>هر بخش با دکمهٔ «…» جداگانه کپی، ذخیره یا پاک می‌شود.</li>
+      <li>پیام صوتی برنامه‌های دیگر را هم می‌توانید بنویسید: آن را روی دستگاه ذخیره کنید و با دکمهٔ «فایل» بیاورید.</li>
+    </ul>
 
     <h3 id="privacy">صدای شما کجا می‌رود؟</h3>
     <p>هیچ‌جا. تبدیل گفتار روی دستگاه خود شما انجام می‌شود. صدا و متن به هیچ سروری فرستاده نمی‌شوند.</p>
@@ -59,7 +74,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dar
     <h3>چند نکته برای نتیجهٔ بهتر</h3>
     <ul>
       <li>در جای آرام و نزدیک به میکروفون، شمرده و طبیعی بگویید.</li>
-      <li>شنوا هنوز ممکن است برخی واژه‌ها، به‌ویژه نام‌ها و عددها، را نادرست بنویسد؛ متن را پیش از استفاده بازبینی کنید. برای درست کردن یک واژه، روی آن بزنید تا صدایش را بشنوید و همان‌جا آن را بنویسید.</li>
+      <li>شنوا هنوز ممکن است برخی واژه‌ها، به‌ویژه نام‌ها و عددها، را نادرست بنویسد؛ متن را پیش از استفاده بازبینی کنید. برای درست کردن یک واژه، روی آن بزنید تا صدایش را بشنوید و همان‌جا آن را بنویسید (روی گوشی، نخست «ویرایش» را بزنید).</li>
       <li>روی دستگاه‌های قدیمی‌تر، تبدیل فایل‌های بلند کمی زمان می‌برد.</li>
     </ul>
 
@@ -72,7 +87,7 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dar
     <h3 id="licence">مجوز و منبع</h3>
     <ul>
       <li>مدل گفتار و موتور اجرای آن (<a class="ltr" href="https://github.com/dkaraush/tinyasr" rel="noopener" target="_blank">tinyasr</a>) با مجوز <a class="ltr" href="https://www.gnu.org/licenses/gpl-3.0.html" rel="noopener" target="_blank">GPL-3.0</a> منتشر شده‌اند.</li>
-      <li>کد این صفحه (<a class="ltr" href="index.html">index.html</a>، <a class="ltr" href="app.js">app.js</a>، <a class="ltr" href="app.css">app.css</a> و <a class="ltr" href="worker.js">worker.js</a>) نیز با همان مجوز GPL-3.0 است و بی‌کم‌وکاست و خوانا در دسترس است.</li>
+      <li>کد صفحهٔ شنوا نیز، چون بر پایهٔ همین موتور است، با مجوز GPL-3.0 در <a href="https://github.com/rezakhosro/Shenava" rel="noopener" target="_blank">گیت‌هاب</a> در دسترس است. نام و نشان «شنوا» و «فاراژه» بخشی از این مجوز نیست.</li>
       <li>تشخیص بخش‌های دارای گفتار: <span class="ltr">Silero VAD</span> (مجوز MIT). قلم: وزیرمتن (مجوز OFL).</li>
     </ul>
   </article>
@@ -81,8 +96,8 @@ var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dar
   <div class="wrap foot-in">
     <a class="fz-brand" href="https://farazheh.com" aria-label="فاراژه، صفحهٔ اصلی">
       <span>بخشی از</span>
-      <img src="fz-logo.svg" alt="" width="26" height="26">
-      <img class="fz-type" src="fz-logotype.svg" alt="فاراژه" width="66" height="26">
+      <img src="fz-logo.svg?v=2" alt="" width="26" height="26">
+      <img class="fz-type" src="fz-logotype.svg?v=2" alt="فاراژه" width="66" height="26">
     </a>
     <p>طراحی و توسعه: <b>خسرو رضا</b>، مدل گفتار: <b>رضا سیار</b></p>
     <p class="foot-mail">نظر و پیشنهاد: <a href="mailto:farazheh.official@gmail.com" dir="ltr">farazheh.official@gmail.com</a></p>
