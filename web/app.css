@@ -1,4 +1,4 @@
-/* Shenava 0.3.6 — one calm workspace for the web page (farazheh.com/shenava) and the desktop app (shenava.exe).
+/* Shenava 0.3.7 — one calm workspace for the web page (farazheh.com/shenava) and the desktop app (shenava.exe).
    Same tokens as Bina / Farazheh (teal accent, Vazirmatn, calm cards, dark + light).
    Layout rules: every runtime state change happens inside fixed-height areas, so nothing on the page jumps. */
 @font-face { font-family: "Vazirmatn"; src: url("fonts/Vazirmatn-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }

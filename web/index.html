@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>شنوا: گفتار فارسی به متن | فاراژه</title>
-<meta name="description" content="شنوا گفتار فارسی را همزمان به متن تبدیل می‌کند؛ با میکروفون یا فایل صوتی و ویدیویی. صدای شما از دستگاه‌تان بیرون نمی‌رود.">
+<title>شنیدار: گفتار فارسی به متن | فاراژه</title>
+<meta name="description" content="شنیدار گفتار فارسی را همزمان به متن تبدیل می‌کند؛ با میکروفون یا فایل صوتی و ویدیویی. صدای شما از دستگاه‌تان بیرون نمی‌رود.">
 <link rel="canonical" href="https://farazheh.com/shenava/">
-<meta property="og:title" content="شنوا: گفتار فارسی به متن">
+<meta property="og:title" content="شنیدار: گفتار فارسی به متن">
 <meta property="og:description" content="گفتار فارسی را همزمان به متن تبدیل می‌کند. صدای شما از دستگاه‌تان بیرون نمی‌رود.">
 <meta property="og:url" content="https://farazheh.com/shenava/">
-<meta property="og:image" content="https://farazheh.com/shenava/og.png">
+<meta property="og:image" content="https://farazheh.com/shenava/og.png?v=2">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a1428">
@@ -20,16 +20,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="شنوا">
+<meta name="apple-mobile-web-app-title" content="شنیدار">
 <link rel="preload" href="fonts/Vazirmatn-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css?v=0.3.6">
+<link rel="stylesheet" href="app.css?v=0.3.7">
 <script>(function(){try{var t=localStorage.getItem('darkMode')==='false'?'light':'dark';document.documentElement.dataset.theme=t;
 var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='dark'?'#0a1428':'#f8fafc';
 var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.documentElement.style.setProperty('--fs',f+'px');
 }catch(e){document.documentElement.dataset.theme='dark'}})();</script>
 </head>
 <body>
-<div id="fz-family" data-here="shenava" data-theme-btn="#themeBtn" style="height:40px"></div><script src="/fz-family/family.js?v=20261225a" defer></script>
+<div id="fz-family" data-here="shenava" data-theme-btn="#themeBtn" style="height:40px"></div><script src="/fz-family/family.js?v=20270101a" defer></script><script>(function(){try{var L=localStorage;["fz_days","fz_seen","vz_seen","sh_seen","bn_seen","dk_seen","bg_seen"].some(function(k){return L.getItem(k)})||L.setItem("fz_days",'{"v":1,"u":0,"d":{}}')}catch(e){}})()</script><script src="/fz-family/days.js?v=20261227a" defer></script>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M9 21h6"/></symbol>
@@ -59,15 +59,15 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
 
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="./" aria-label="شنوا، صفحهٔ اصلی">
+    <a class="brand" href="./" aria-label="شنیدار، صفحهٔ اصلی">
       <img src="icon.svg?v=2" alt="" width="42" height="42">
       <div class="bt">
-        <h1>شنوا</h1>
+        <h1>شنیدار</h1>
         <small>گفتار فارسی به متن</small>
       </div>
     </a>
     <div class="top-actions">
-      <button class="btn sm install-top" id="installBtn" type="button" hidden aria-label="نصب شنوا روی دستگاه"><svg class="i"><use href="#i-install"/></svg>نصب</button>
+      <button class="btn sm install-top" id="installBtn" type="button" hidden aria-label="نصب شنیدار روی دستگاه"><svg class="i"><use href="#i-install"/></svg>نصب</button>
       <button class="ibtn" id="themeBtn" type="button" title="روشن / تیره" aria-label="تغییر پوسته"><svg class="i moon"><use href="#i-moon"/></svg><svg class="i sun"><use href="#i-sun"/></svg></button>
     </div>
   </div>
@@ -163,12 +163,12 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
 <footer class="site compact">
   <div class="wrap foot-in">
     <nav class="foot-links" aria-label="پیوندهای پایانی">
-      <a href="about.html">دربارهٔ شنوا</a>
+      <a href="about.html">دربارهٔ شنیدار</a>
       <a href="about.html#privacy">حریم خصوصی</a>
       <a href="about.html#licence">مجوز و منبع</a>
     </nav>
     <div class="foot-btns web-only">
-      <button class="btn sm ghost" id="shareBtn" type="button"><svg class="i"><use href="#i-share"/></svg>هم‌رسانی شنوا</button>
+      <button class="btn sm ghost" id="shareBtn" type="button"><svg class="i"><use href="#i-share"/></svg>هم‌رسانی شنیدار</button>
     </div>
     <a class="fz-brand" href="https://farazheh.com" aria-label="فاراژه، صفحهٔ اصلی">
       <span>بخشی از</span>
@@ -176,7 +176,7 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
       <img class="fz-type" src="fz-logotype.svg?v=2" alt="فاراژه" width="66" height="26">
     </a>
     <p class="credit">طراحی و توسعه: <b>خسرو رضا</b> · مدل گفتار: <b>رضا سیار</b></p>
-    <p id="ver">شنوا <span dir="ltr">۰٫۳٫۶</span></p>
+    <p id="ver">شنیدار <span dir="ltr">۰٫۳٫۷</span></p>
     <p class="foot-mail">نظر و پیشنهاد: <a href="mailto:farazheh.official@gmail.com" dir="ltr">farazheh.official@gmail.com</a></p>
   </div>
 </footer>
@@ -186,7 +186,7 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
   <div class="nrow">
     <span class="nic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M12 7v7M9 11.5l3 3 3-3M10.5 18.5h3"/></svg></span>
     <div>
-      <p class="nt" id="nd-t">شنوا را روی گوشی نصب کنید</p>
+      <p class="nt" id="nd-t">شنیدار را روی گوشی نصب کنید</p>
       <p class="nd" id="nd-d">مثل یک برنامه، با یک ضربه از صفحهٔ اصلی؛ سریع‌تر و بی‌نوار مرورگر.</p>
     </div>
   </div>
@@ -212,6 +212,6 @@ var f=Number(localStorage.getItem('shenava:font:v1'));if(f>=16&&f<=30)document.d
 </aside>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="app.js?v=0.3.6"></script>
+<script src="app.js?v=0.3.7"></script>
 </body>
 </html>

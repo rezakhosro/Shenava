@@ -1,4 +1,4 @@
-// Shenava 0.3.6 — one page for the web (farazheh.com/shenava, browser engine) and the desktop app (shenava.exe, native
+// Shenava 0.3.7 — one page for the web (farazheh.com/shenava, browser engine) and the desktop app (shenava.exe, native
 // engine on 127.0.0.1). Code licence: GPL-3.0 (see about.html). Nothing here sends audio or text anywhere.
 "use strict";
 const $ = id => document.getElementById(id);
@@ -362,13 +362,16 @@ async function bin(name) { // small engine files: a dropped connection gets two 
   }
 }
 // web: browser engine only. The model (35 MB) is read from this browser's own cache; on the first visit it comes from
-// the GitHub mirror (works where Hugging Face is blocked), then the author's Hugging Face repo (pinned commit), and
-// only if both fail from our copy. Size and SHA-256 are checked before use; a wrong file is never run.
+// GitHub (works where Hugging Face is blocked), then Hugging Face (our copy), then the older GitHub copy and the
+// author's own Hugging Face repo. All pinned commits, never our server. Size and SHA-256 are checked before use; a wrong file is never run.
 const MODEL = { key: "model-shenava-rizeh-v1.6", size: 34619127,
   sha: "df181fd7664592c013d0b8346f41331be16c50ddc7ddea8c38bbc3abe9965fc1", urls: [
+  "https://raw.githubusercontent.com/rezakhosro/Shenidar-model/a515af0494cd6c14579484af86ef8bcb1cfdae57/shenava-rizeh-v1.6.tzf",
+  "https://huggingface.co/rezkhos/Shenidar-model/resolve/25f6ad80a60c1ffaf035b42874a7fb58afb4dd3b/shenava-rizeh-v1.6.tzf",
   "https://raw.githubusercontent.com/rezakhosro/Shenava/2aabe710d8cd2ef139483303f11a8864ba3d1fb8/shenava-rizeh-v1.6.tzf",
   "https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.6/resolve/c977a3e83619825a4043643e48f4ce67b40cafc2/shenava-rizeh-v1.6.tzf",
-  "shenava-rizeh-v1.6.tzf"] };
+  ] };
+if (/^(localhost|127\.0\.0\.1|shenava\.test)$/.test(location.hostname)) MODEL.urls.push("shenava-rizeh-v1.6.tzf"); // laptop test copy only
 const srcName = u => u.includes("raw.githubusercontent.com") ? "gh" : u.startsWith("http") ? "hf" : "own";
 async function pull(url) {
   // a blocked network often just hangs: 10 s for the first byte, then 25 s without any byte = give up on this source
@@ -389,19 +392,21 @@ async function pull(url) {
       if (h !== MODEL.sha) throw new Error("sha " + h.slice(0, 12));
     }
     return buf.buffer;
-  } catch (e) { throw Object.assign(new Error(String(e && e.message || e)), { got }); }
+  } catch (e) { throw Object.assign(new Error(String(e && e.message || e)), { got, hung: !got && ac.signal.aborted }); }
   finally { clearTimeout(stall); }
 }
 async function getModel() {
   let c = null; try { c = await caches.open("shenava-model"); for (const r of await c.keys()) if (!r.url.endsWith(MODEL.key)) await c.delete(r); const hit = await c.match(MODEL.key); if (hit) { const b = await hit.arrayBuffer(); if (b.byteLength === MODEL.size) { modelSrc = "cache"; return b; } } } catch {}
   loadUI(0);
+  const dead = new Set(); // a site that only hangs is not asked again for its second copy
   for (const u of MODEL.urls) {
+    const host = new URL(u, location.href).host; if (dead.has(host)) continue;
     for (let t = 0; t < 2; t++) { // one retry: mid-stream resets are common on some networks and often transient
       try {
         const b = await pull(u); loadUI(null); modelSrc = srcName(u);
         if (c) c.put(MODEL.key, new Response(b.slice(0))).catch(() => {});
         return b;
-      } catch (e) { console.warn("model source failed:", u, e); track("err", { m: "sh-src-" + srcName(u) }); if (!e.got) break; } // never answered: no second wait
+      } catch (e) { console.warn("model source failed:", u, e); track("err", { m: "sh-src-" + srcName(u) }); if (e.hung) dead.add(host); if (!e.got) break; } // never answered: no second wait
     }
   }
   throw new Error("model");
@@ -459,12 +464,12 @@ async function boot() {
     const info = await fetch("/api/info").then(r => r.ok && r.json()).catch(() => null);
     if (info && info.native) {
       NATIVE = true; document.documentElement.classList.add("native");
-      $("ver").innerHTML = 'شنوا <span dir="ltr">۰٫۳٫۶</span>، نسخهٔ رایانه';
+      $("ver").innerHTML = 'شنیدار <span dir="ltr">۰٫۳٫۷</span>، نسخهٔ رایانه';
       plug(nativeEngine()); onMsg({ type: "ready" }); return;
     }
   }
   const [wasm, model, vad] = await Promise.all([bin("tinyasr.wasm"), getModel(), bin("silero_vad.onnx")]);
-  const w = new Worker("worker.js?v=0.3.6");
+  const w = new Worker("worker.js?v=0.3.7");
   w.onmessage = ({ data }) => onMsg(data);
   w.onerror = e => { console.error(e.message); if (!ready) engineLost(); };
   w.postMessage({ type: "init", wasm, model, vad }, [model, vad]);
@@ -669,7 +674,7 @@ async function toggleMic() {
   } catch (e) {
     rec = null; setBusy(false); setPhase("idle");
     toast(e.name === "NotFoundError" ? "میکروفونی پیدا نشد." : e.name === "NotReadableError" ? "میکروفون در برنامهٔ دیگری باز است. آن را ببندید و دوباره بزنید."
-      : e.name === "NoApi" ? "این مرورگر به میکروفون راه ندارد. شنوا را در کروم یا سافاری باز کنید." : e.name !== "NotAllowedError" ? "میکروفون باز نشد. دوباره بزنید." : "اجازهٔ میکروفون داده نشده است. آن را در تنظیمات مرورگر برای این صفحه روشن کنید."); console.error(e); track("err", { m: "sh-mic" });
+      : e.name === "NoApi" ? "این مرورگر به میکروفون راه ندارد. شنیدار را در کروم یا سافاری باز کنید." : e.name !== "NotAllowedError" ? "میکروفون باز نشد. دوباره بزنید." : "اجازهٔ میکروفون داده نشده است. آن را در تنظیمات مرورگر برای این صفحه روشن کنید."); console.error(e); track("err", { m: "sh-mic" });
   }
 }
 $("mic").onclick = toggleMic;
@@ -796,8 +801,8 @@ $("fsDone").onclick = () => openFs(false);
 applyFs(currentFs(), false);
 
 $("shareBtn").onclick = async () => {
-  const d = { title: "شنوا — گفتار فارسی به متن", text: "گفتار فارسی را به متن تبدیل کنید؛ صدا از دستگاه بیرون نمی‌رود.", url: "https://farazheh.com/shenava/" };
-  act("sh-share"); try { if (navigator.share) return await navigator.share(d); await navigator.clipboard.writeText(d.url); toast("پیوند شنوا کپی شد."); } catch {}
+  const d = { title: "شنیدار — گفتار فارسی به متن", text: "گفتار فارسی را به متن تبدیل کنید؛ صدا از دستگاه بیرون نمی‌رود.", url: "https://farazheh.com/shenava/" };
+  act("sh-share"); try { if (navigator.share) return await navigator.share(d); await navigator.clipboard.writeText(d.url); toast("پیوند شنیدار کپی شد."); } catch {}
 };
 // install as an app (Chrome/Edge/Android prompt; iPhone/iPad = Share > Add to Home Screen); works offline after the first load
 let deferred = null;
@@ -805,7 +810,7 @@ const standalone = matchMedia("(display-mode: standalone)").matches || navigator
 const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 if (!standalone && ios && !NATIVE_HOST) $("installBtn").hidden = false;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); if (NATIVE_HOST) return; deferred = e; if (!standalone) $("installBtn").hidden = false; });
-addEventListener("appinstalled", () => { track("install", { k: "shenava" }); $("installBtn").hidden = true; $("nudge").hidden = true; toast("شنوا نصب شد."); });
+addEventListener("appinstalled", () => { track("install", { k: "shenava" }); $("installBtn").hidden = true; $("nudge").hidden = true; toast("شنیدار نصب شد."); });
 $("installBtn").onclick = async () => {
   try { if (deferred) { const d = deferred; deferred = null; d.prompt(); const r = await d.userChoice; if (r.outcome === "accepted") $("installBtn").hidden = true; } else if (ios) toast("در سافاری، دکمهٔ هم‌رسانی را بزنید و «افزودن به صفحهٔ اصلی» (Add to Home Screen) را انتخاب کنید."); } catch {}
 };
@@ -822,7 +827,7 @@ function nudgeShow() {
   if (standalone || innerWidth >= 768 || NATIVE_HOST) return;
   try { const at = Number(localStorage.getItem(NKEY) || 0); if (at && (Date.now() - at) / 86400000 < 30) return; } catch { return; }
   if (!deferred && !iosSafari) return;
-  try { if (sessionStorage.getItem(CARD_SESSION) === "cross") return; sessionStorage.setItem(CARD_SESSION, "install"); } catch {}
+  try { if (["cross", "rename"].includes(sessionStorage.getItem(CARD_SESSION))) return; sessionStorage.setItem(CARD_SESSION, "install"); } catch {}
   $("nudge").hidden = false;
   act("sh-install-card");
 }
@@ -883,6 +888,7 @@ let xto = null;
 })();
 function xclose(went) {
   if (!xto) return;
+  if (xto === "rename") { xput(RNKEY, "1"); xto = null; $("xcard").hidden = true; return; }
   act(`cross-sh-${xto}-${went ? "yes" : "x"}`);
   const c = xjson(XKEY); if (went) c.done = { ...c.done, [xto]: 1 }; else c.x = (c.x || 0) + 1; xput(XKEY, JSON.stringify(c));
   xto = null; $("xcard").hidden = true;
@@ -891,7 +897,31 @@ $("xc-x").onclick = () => xclose(false);
 $("xc-later").onclick = () => xclose(false);
 $("xc-go").onclick = () => xclose(true);
 document.addEventListener("keydown", e => { if (e.key === "Escape" && xto) xclose(false); });
-if ("serviceWorker" in navigator && isSecureContext && !NATIVE_HOST) navigator.serviceWorker.register("sw.js?v=0.3.6").catch(() => {});
+// The section's new name (2027-01): told once, calmly, to people who knew the old one; new visitors never see it.
+// Same card as above, one card per session. Inside the installed app it also says how the icon gets the new name.
+const RNKEY = "shenava:renamed:v1";
+(function renamed() {
+  if (NATIVE_HOST) return;
+  if (isNew) return xput(RNKEY, "1");
+  if (xget(RNKEY)) return;
+  const text = !standalone ? "همان ابزار است، با همان نشانی و همان کارهای شما؛ فقط نامش عوض شده است."
+    : ios ? "نام زیر نشان برنامه در آیفون خودبه‌خود عوض نمی‌شود. برای نام تازه، این صفحه را در سافاری باز کنید، «افزودن به صفحهٔ اصلی» را بزنید و سپس نشان قدیمی را بردارید. پیش از آن، متن‌های لازم را کپی کنید."
+    : "اگر دستگاه پرسید، نام تازه را بپذیرید. اگر نام قدیمی ماند، برنامه را بردارید و دوباره نصب کنید؛ پیش از آن، متن‌های لازم را کپی کنید.";
+  const show = () => {
+    if (xget(RNKEY)) return;
+    if (atWork()) { setTimeout(show, 2500); return; }
+    try { if (sessionStorage.getItem(CARD_SESSION)) return; sessionStorage.setItem(CARD_SESSION, "rename"); } catch { return; }
+    $("xc-ic").innerHTML = '<img src="icon.svg?v=2" width="40" height="40" alt="">';
+    $("xc-t").textContent = "نام تازه: «شنوا» شد «شنیدار»"; $("xc-d").textContent = text;
+    $("xc-go").textContent = "باشه"; $("xc-go").removeAttribute("href"); $("xc-go").setAttribute("role", "button"); $("xc-go").tabIndex = 0;
+    $("xc-later").style.display = "none";
+    xto = "rename"; $("xcard").hidden = false; act("sh-renamed");
+  };
+  setTimeout(show, 1500);
+})();
+$("xc-go").addEventListener("keydown", (e) => { if (xto === "rename" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); xclose(true); } });
+
+if ("serviceWorker" in navigator && isSecureContext && !NATIVE_HOST) navigator.serviceWorker.register("sw.js?v=0.3.7").catch(() => {});
 $("themeBtn").onclick = () => {
   const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
   document.documentElement.dataset.theme = t;
@@ -902,7 +932,7 @@ $("themeBtn").onclick = () => {
 refresh();
 sizeWave(); setPhase("idle");
 init();
-// Android: a voice message shared from another app («هم‌رسانی» > شنوا). sw.js puts it in a private cache; it is read once and deleted.
+// Android: a voice message shared from another app («هم‌رسانی» > شنیدار). sw.js puts it in a private cache; it is read once and deleted.
 (async () => {
   if (!/[?&]shared=1\b/.test(location.search)) return;
   history.replaceState(null, "", "./");

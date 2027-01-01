@@ -1,18 +1,20 @@
-# Shenava / شنوا
+# Shenidar / شنیدار
+
+*Called Shenava / شنوا until January 2027. This repository keeps its old name on purpose: installed copies of the app read the model from a pinned commit here.*
 
 Browser-based Persian speech-to-text. No account, no install — the microphone input is transcribed on your own device, nothing is uploaded.
 Live app: **https://farazheh.com/shenava/**
 
 This repository hosts:
 
-1. a pinned copy of the **Shenava-Rizeh-v1.6** speech model, so users on networks where Hugging Face is unreachable can still download it, and
+1. a pinned copy of the **Shenava-Rizeh-v1.6** speech model, kept for older installed copies (new downloads come from [Shenidar-model](https://github.com/rezakhosro/Shenidar-model)), and
 2. the full source of the web app (`web/`).
 
 ## Model
 
 - File: `shenava-rizeh-v1.6.tzf` — 34,619,127 bytes
 - SHA-256: `df181fd7664592c013d0b8346f41331be16c50ddc7ddea8c38bbc3abe9965fc1` (also in `shenava-rizeh-v1.6.tzf.sha256`)
-- Direct download: <https://raw.githubusercontent.com/rezakhosro/Shenava/main/shenava-rizeh-v1.6.tzf> (the live page uses a pinned commit, tag `live-model-pin`, and checks the SHA-256 before use)
+- Direct download: <https://raw.githubusercontent.com/rezakhosro/Shenava/main/shenava-rizeh-v1.6.tzf> (the live page reads pinned commits only, first [Shenidar-model](https://github.com/rezakhosro/Shenidar-model) on GitHub and [Hugging Face](https://huggingface.co/rezkhos/Shenidar-model), then this repository and the author's own page, and checks the SHA-256 before use)
 - Original (Hugging Face, pinned commit `c977a3e`): <https://huggingface.co/Reza2kn/Shenava-Rizeh-v1.6>
 
 ## Web app
